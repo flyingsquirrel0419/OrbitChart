@@ -14,7 +14,7 @@ xcodebuild -project "$root/OrbitChart.xcodeproj" -scheme OrbitChart -configurati
 app="$derived/Build/Products/Release-iphoneos/OrbitChart.app"
 test -x "$app/OrbitChart"
 test -s "$app/OrbitPulse.zip"
-lipo -verify_arch arm64 "$app/OrbitChart"
+lipo "$app/OrbitChart" -verify_arch arm64
 mkdir -p "$stage/Payload"
 ditto "$app" "$stage/Payload/OrbitChart.app"
 ditto -c -k --keepParent "$stage/Payload" "$out/OrbitChart-0.1.0-unsigned.ipa"
